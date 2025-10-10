@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Login</title>
+  <meta charset="UTF-8" />
+  <link rel="stylesheet" href="/css/index.css">
+</head>
+<body>
+  <form id="loginForm">
+  <h2>Login </h2>
+    <input type="email" id="email" placeholder="Email" required /><br />
+    <input type="password" id="password" placeholder="Password" required /><br />
+    <button type="submit">Login</button>
+  <a href="signup.html">sign up</a>
+  </form>
+  <p id="message"></p>
+
+  <script>
+    document.getElementById("loginForm").addEventListener("submit", async function (e) {
+      e.preventDefault();
+      const email = document.getElementById("email").value;
+      const password = document.getElementById("password").value;
+
+      const response = await fetch("http://localhost:8080/user/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email, password }),
+        credentials: "include" // important for session cookies
+      });
+
+      if (response.ok) {
+        window.location.href = "home";
+      } else {
+        document.getElementById("message").innerText = "Invalid credentials";
+      }
+    });
+  </script>
+</body>
+</html>

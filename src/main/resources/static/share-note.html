@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Note</title>
+	<link rel="stylesheet" href="/css/share-note.css">
+</head>
+
+<body>
+	<h2>Note</h2>
+	Title : <span id="title"></span>
+	<p>Content :
+	<div id="content"></div>
+	</p>
+</body>
+<script>
+	// Get the current page URL
+	let url = new URL(window.location.href);
+
+	// Get number from query parameter "id"
+	let id = url.searchParams.get("id");
+
+	async function loadNote() {
+		const response = await fetch(`http://localhost:8080/user/note/share/${Number(id)}`)
+		if (response.ok) {
+			const note = await response.json()
+			const title = note.title
+			const content = note.content;
+			document.getElementById("title").innerText = "";
+			document.getElementById("content").innerText = "";
+			document.getElementById("title").innerText = title;
+			document.getElementById("content").innerText = content;
+		} else {
+			alert("Worng Request...");
+		}
+	}
+
+
+	loadNote();
+
+</script>
+
+</html>
