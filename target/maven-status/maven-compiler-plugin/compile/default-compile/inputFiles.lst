@@ -1,0 +1,15 @@
+C:\Users\Acer Laptop\Documents\workspace-spring-tools-for-eclipse-4.31.0.RELEASE\NotesWebApp2\src\main\java\com\mycompany\main\config\AppConfig.java
+C:\Users\Acer Laptop\Documents\workspace-spring-tools-for-eclipse-4.31.0.RELEASE\NotesWebApp2\src\main\java\com\mycompany\main\controller\Controller.java
+C:\Users\Acer Laptop\Documents\workspace-spring-tools-for-eclipse-4.31.0.RELEASE\NotesWebApp2\src\main\java\com\mycompany\main\controller\RESTAPIController.java
+C:\Users\Acer Laptop\Documents\workspace-spring-tools-for-eclipse-4.31.0.RELEASE\NotesWebApp2\src\main\java\com\mycompany\main\entity\Note.java
+C:\Users\Acer Laptop\Documents\workspace-spring-tools-for-eclipse-4.31.0.RELEASE\NotesWebApp2\src\main\java\com\mycompany\main\entity\User.java
+C:\Users\Acer Laptop\Documents\workspace-spring-tools-for-eclipse-4.31.0.RELEASE\NotesWebApp2\src\main\java\com\mycompany\main\NotesWebAppApplication.java
+C:\Users\Acer Laptop\Documents\workspace-spring-tools-for-eclipse-4.31.0.RELEASE\NotesWebApp2\src\main\java\com\mycompany\main\repository\NoteRepository.java
+C:\Users\Acer Laptop\Documents\workspace-spring-tools-for-eclipse-4.31.0.RELEASE\NotesWebApp2\src\main\java\com\mycompany\main\repository\UserRepository.java
+C:\Users\Acer Laptop\Documents\workspace-spring-tools-for-eclipse-4.31.0.RELEASE\NotesWebApp2\src\main\java\com\mycompany\main\request\LoginRequest.java
+C:\Users\Acer Laptop\Documents\workspace-spring-tools-for-eclipse-4.31.0.RELEASE\NotesWebApp2\src\main\java\com\mycompany\main\request\NoteSummary.java
+C:\Users\Acer Laptop\Documents\workspace-spring-tools-for-eclipse-4.31.0.RELEASE\NotesWebApp2\src\main\java\com\mycompany\main\request\SharedNoteSummary.java
+C:\Users\Acer Laptop\Documents\workspace-spring-tools-for-eclipse-4.31.0.RELEASE\NotesWebApp2\src\main\java\com\mycompany\main\service\NoteServices.java
+C:\Users\Acer Laptop\Documents\workspace-spring-tools-for-eclipse-4.31.0.RELEASE\NotesWebApp2\src\main\java\com\mycompany\main\service\NoteServicesImp.java
+C:\Users\Acer Laptop\Documents\workspace-spring-tools-for-eclipse-4.31.0.RELEASE\NotesWebApp2\src\main\java\com\mycompany\main\service\UserServices.java
+C:\Users\Acer Laptop\Documents\workspace-spring-tools-for-eclipse-4.31.0.RELEASE\NotesWebApp2\src\main\java\com\mycompany\main\service\UserServicesImpl.java

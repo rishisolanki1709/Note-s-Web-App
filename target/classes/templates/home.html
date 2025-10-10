@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+	<title>My Notes</title>
+	<meta charset="UTF-8" />
+	<style>
+		#note-box {
+			height: auto;
+			width: auto;
+			display: none;
+		}
+	</style>
+	<link rel="stylesheet" href="/css/home.css">
+</head>
+
+<body>
+	<h2>My Notes</h2>
+	<button onclick="logout()">Logout</button>
+	<button onclick="createNote()">New Note</button>
+
+	<ul id="notesList"></ul>
+
+	<div id="note-box">
+		Title : <span id="title"></span>
+		<br>
+		Access Type : <span id="access-type"></span>
+		<br>
+		<hr>
+		<br>
+		Content : <div id="content"></div>
+	</div>
+	<script>
+		async function loadNotes() {
+			const response = await fetch("http://localhost:8080/user/notes/titles", {
+				credentials: "include"
+			});
+			if (response.ok) {
+				const notes = await response.json();
+				const list = document.getElementById("notesList");
+				list.innerHTML = "";
+				notes.forEach(note => {
+					const li = document.createElement("li");
+					li.innerHTML = `
+            <span onclick="viewNote(${note.id})">${note.title}</span>
+			<button onclick="editNote(${note.id})">Edit</button>
+            <button class="share-btn" onclick="shareNote(${note.id})">🔗 Share</button>
+            <button onclick="deleteNote(${note.id})">🗑 Delete</button>
+          `;
+					list.appendChild(li);
+				});
+			} else {
+				alert("Login Failed");
+				window.location.href = "login";
+			}
+		}
+
+		async function viewNote(id) {
+			const response = await fetch(`http://localhost:8080/user/note/${id}`)
+			if (response.ok) {
+				const note = await response.json()
+				const title = note.title;
+				const accessType = note.accessType;
+				const content = note.content;
+				document.getElementById("note-box").style.display = "block";
+				document.getElementById("title").innerText = "";
+				document.getElementById("content").innerText = "";
+				document.getElementById("access-type").innerText = "";
+				document.getElementById("title").innerText = title;
+				document.getElementById("access-type").innerText = accessType;
+				document.getElementById("content").innerText = content;
+			} else {
+				alert("You are not logged in.");
+				window.location.href = "login";
+			}
+		}
+
+		async function deleteNote(id) {
+			// Show confirmation dialog
+			if (confirm("Are you sure you want to delete this note?")) {
+				await fetch(`http://localhost:8080/user/note/delete/${id}`, {
+					method: "DELETE",
+					credentials: "include"
+				});
+				alert("Note deleted successfully!");
+				loadNotes();
+			} else {
+				alert("Note was not deleted.");
+			}
+		}
+
+
+		async function shareNote(id) {
+			await viewNote(id);
+			if(document.getElementById("access-type").innerText != "PRIVATE"){
+			const url = `http://localhost:8080/share-note.html/?id=${id}`;
+			navigator.clipboard.writeText(url);
+			alert("Note link copied to clipboard!");				
+			}else{
+				alert("First make it PUBLIC");
+			}
+		}
+
+		async function editNote(id) {
+			// /note/update/{noteId}
+			window.location.href = window.location.href+`?id=${id}`;
+		}
+		async function logout() {
+			if (confirm("Are you sure you want to Logout?")) {
+				const response =  await fetch("http://localhost:8080/user/logout", {credentials: "include"});
+				if(response.ok){
+				window.location.href = "/login";
+				}
+			}
+		}
+
+		async function createNote() {
+			// /note/update/{noteId}
+			window.location.href = `http://localhost:8080/note.html`;
+		}
+
+
+		loadNotes();
+	</script>
+</body>
+
+</html>

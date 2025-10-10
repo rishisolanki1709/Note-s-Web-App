@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+	<title>Note</title>
+	<meta charset="UTF-8" />
+	<link rel="stylesheet" href="/css/note.css">
+</head>
+
+<body>
+	<form id="noteForm">
+	<h2>Note </h2>
+		<input type="text" id="title" name="title" /><br />
+		<select id="access-type" name="accessType">
+			<option value="PRIVATE">PRIVATE</option>
+			<option value="PUBLIC">PUBLIC</option>
+		</select>
+		<textarea id="content" name="content"></textarea><br />
+		<button type="submit">Done</button>
+	</form>
+
+	<script>
+		const urlParams = new URLSearchParams(window.location.search);
+		const noteId = urlParams.get("id");
+
+		if (noteId != null) {
+			loadNote();
+		}
+
+
+		async function loadNote() {
+			const response = await fetch(`http://localhost:8080/user/note/${noteId}`, {
+				credentials: "include"
+			});
+			if (response.ok) {
+				const note = await response.json();
+				document.getElementById("title").value = note.title;
+				document.getElementById("content").value = note.content;
+				document.getElementById("access-type").value = note.accessType;
+			}
+		}
+
+		document.getElementById("noteForm").addEventListener("submit", async (e) => {
+			if (noteId != null) {
+				e.preventDefault();
+				const title = document.getElementById("title").value;
+				const content = document.getElementById("content").value;
+				const accessType = document.getElementById("access-type").value;
+				await fetch(`http://localhost:8080/user/note/update/${noteId}`, {
+					method: "PUT",
+					headers: {"Content-Type": "application/json"},
+					body: JSON.stringify({accessType, title, content}),
+					credentials: "include"
+				});
+				window.location.href = "/home";
+			} else {
+				e.preventDefault();
+				const title = document.getElementById("title").value;
+				const content = document.getElementById("content").value;
+				const accessType = document.getElementById("access-type").value;
+				await fetch("http://localhost:8080/user/note/create", {
+					method: "POST",
+					headers: {"Content-Type": "application/json"},
+					body: JSON.stringify({accessType, title, content}),
+					credentials: "include"
+				});
+				window.location.href = "/home";
+			}
+		});
+
+
+	</script>
+</body>
+
+</html>

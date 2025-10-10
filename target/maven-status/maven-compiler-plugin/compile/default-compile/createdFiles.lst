@@ -1,0 +1,15 @@
+com\mycompany\main\request\NoteSummary.class
+com\mycompany\main\NotesWebAppApplication.class
+com\mycompany\main\controller\RESTAPIController.class
+com\mycompany\main\service\UserServices.class
+com\mycompany\main\entity\User.class
+com\mycompany\main\entity\Note.class
+com\mycompany\main\repository\UserRepository.class
+com\mycompany\main\repository\NoteRepository.class
+com\mycompany\main\service\NoteServicesImp.class
+com\mycompany\main\request\LoginRequest.class
+com\mycompany\main\service\NoteServices.class
+com\mycompany\main\controller\Controller.class
+com\mycompany\main\config\AppConfig.class
+com\mycompany\main\service\UserServicesImpl.class
+com\mycompany\main\request\SharedNoteSummary.class
